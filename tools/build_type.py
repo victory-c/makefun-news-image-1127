@@ -12,8 +12,8 @@ FONT_DIR = Path('/usr/share/fonts/truetype/dejavu')
 STYLES = {
     'mast': ('DejaVuSerif-Bold.ttf', 59),
     'lead': ('DejaVuSerif-Bold.ttf', 44),
-    'head': ('DejaVuSans-Bold.ttf', 27),
-    'date': ('DejaVuSans-Bold.ttf', 24),
+    'head': ('DejaVuSans-Bold.ttf', 31),
+    'date': ('DejaVuSans-Bold.ttf', 30),
     'body': ('DejaVuSans.ttf', 18),
     'deck': ('DejaVuSans.ttf', 19),
     'label': ('DejaVuSans-Bold.ttf', 12),
@@ -33,7 +33,7 @@ def main():
             char = chr(code)
             left, top, right, bottom = font.getbbox(char, anchor='lt')
             advance = round(font.getlength(char))
-            image = Image.new('L', (max(1,right-left),max(1,bottom-top)), 0)
+            image = Image.new('L', (max(1,int(right-left)),max(1,int(bottom-top))), 0)
             ImageDraw.Draw(image).text((-left,-top),char,font=font,fill=255,anchor='lt')
             # anchor='lt' makes every glyph's visible top zero; restore the
             # baseline-relative offset to keep capitals and descenders aligned.

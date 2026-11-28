@@ -11,7 +11,7 @@ TEAL = '#357b7c'
 
 def icon(c, name, x, y):
     c.circle(x+37,y+37,39,'#e8e4d8')
-    def line(a,b,d,e,color=INK,w=2):
+    def line(a,b,d,e,color=INK,w=2.0):
         c.line(x+a,y+b,x+d,y+e,color,w)
     def rect(a,b,w,h,color=INK):
         c.rect(x+a,y+b,w,h,color)
